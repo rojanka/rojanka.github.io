@@ -152,6 +152,25 @@ button:disabled { opacity: .45; cursor: default; }
 .square .tooltip { top: calc(100% + 4px); z-index: 1; }
 #demorgan .buttons span { display: inline-block; line-height: 2.1rem; }
 
+/* Conditional probability */
+#conditional .buttons span { display: inline-block; line-height: 2.1rem; }
+#conditional .check { flex-direction: row; align-items: center; gap: .5rem; }
+#conditional .check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--series-1); }
+#conditional .caption { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; margin: .5rem 0; font-variant-numeric: tabular-nums; }
+#conditional .caption > span { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+#conditional .caption sup, #conditional .controls sup { line-height: 0; }
+#conditional .caption .box { width: 16px; height: 16px; border: 3px solid var(--text); border-radius: 2px; }
+#conditional .fraction { display: inline-flex; flex-direction: column; text-align: center; line-height: 1.5; }
+#conditional .fraction > span:first-child { border-bottom: 1px solid var(--text); padding: 0 .3em; }
+#conditional .fraction > span:last-child { padding: 0 .3em; }
+.plot .link { fill: var(--neutral); fill-opacity: .13; }
+.plot .link-edge { stroke: var(--neutral); stroke-dasharray: 3 3; }
+.plot .outside { opacity: .2; }
+.plot .extent { stroke-width: 3; }
+.plot .extent.a { stroke: var(--series-1); }
+.plot .extent.b { stroke: var(--series-2); }
+.plot .event { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linejoin: round; }
+
 /* Order and repetition */
 .outcomes { margin: .75rem 0 1.25rem; font-variant-numeric: tabular-nums; }
 .outcomes .tile {
