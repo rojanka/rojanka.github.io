@@ -77,16 +77,6 @@ function mathText(attrs, text) {
   return node;
 }
 
-// A point of a cloud. One of the sum is split into the colours of X and Y.
-function dot(parent, kind, cx, cy) {
-  if (kind !== "sum") {
-    parent.append(el("circle", { r: 2.5, cx: cx.toFixed(1), cy: cy.toFixed(1) }));
-    return;
-  }
-  const half = (cls, sweep) => el("path", { class: cls, d: `M${cx.toFixed(1)},${(cy - 3.5).toFixed(1)}a3.5,3.5 0 0 ${sweep} 0,7z` });
-  parent.append(half("x", 0), half("y", 1));
-}
-
 function render() {
   a = Number(ui.a.value);
   b = Number(ui.b.value);
@@ -126,7 +116,7 @@ function render() {
 
     const group = el("g", { class: `row ${row.kind}` });
     const cloud = el("g", { class: `cloud ${row.kind}` });
-    heights.forEach((h, j) => dot(cloud, row.kind, x(row.at(j)), top + h));
+    heights.forEach((h, j) => cloud.append(el("circle", { r: 2.5, cx: x(row.at(j)).toFixed(1), cy: (top + h).toFixed(1) })));
     group.append(cloud);
     group.append(el("line", { class: "spread", x1: x(row.mean - sd), x2: x(row.mean + sd), y1: middle, y2: middle }));
     for (const end of [row.mean - sd, row.mean + sd])
@@ -151,10 +141,12 @@ tooltip.className = "tooltip";
 tooltip.hidden = true;
 ui.clouds.append(tooltip);
 
-// Horizontal arrow from value `from` to value `to` at height y.
-function arrow(parent, cls, from, to, y) {
-  const x1 = view.x(from), x2 = view.x(to);
-  const length = Math.abs(x2 - x1), sign = Math.sign(x2 - x1);
+// Horizontal arrow from value `from` to value `to` at height y. It stops `gap`
+// pixels short, so that a marked point does not cover its head.
+function arrow(parent, cls, from, to, y, gap = 0) {
+  const x1 = view.x(from), sign = Math.sign(to - from);
+  const length = Math.max(0, Math.abs(view.x(to) - x1) - gap);
+  const x2 = x1 + sign * length;
   const head = Math.min(8, length);
   const g = el("g", { class: `arrow ${cls}` });
   g.append(el("line", { x1, x2: x2 - sign * head, y1: y, y2: y }));
@@ -188,12 +180,18 @@ function pick(index) {
   if (index === null) return;
   const parts = el("g", { class: "parts" });
   const ax = a * X.values[index], by = b * Y.values[index];
-  arrow(parts, "x", 0, ax, 2 * ROW + heights[index]);
-  arrow(parts, "y", 0, by, 3 * ROW + heights[index]);
-  drawParts(parts, ax, by, 4 * ROW + heights[index]);
+  view.all.slice(0, 4).forEach((row, i) => {
+    const y = i * ROW + heights[index];
+    arrow(parts, row.kind, 0, row.at(index), y, 6);
+    parts.append(el("circle", { class: `picked ${row.kind}`, r: 5, cx: view.x(row.at(index)), cy: y }));
+  });
+  const y = 4 * ROW + heights[index];
+  drawParts(parts, ax, by, y);
+  // The point of the sum is split into the colours of X and Y.
+  const cx = view.x(ax + by + c);
+  parts.append(el("path", { class: "picked x", d: `M${cx},${y - 5}a5,5 0 0 0 0,10z` }));
+  parts.append(el("path", { class: "picked y", d: `M${cx},${y - 5}a5,5 0 0 1 0,10z` }));
   view.marks.append(parts);
-  view.all.forEach((row, i) => parts.append(
-    el("circle", { class: "picked", r: 4.5, cx: view.x(row.at(index)), cy: i * ROW + heights[index] })));
   const two = v => v.toFixed(2).replace(/^-(0\.00)$/, "$1").replace("-", "−");
   const xi = X.values[index], yi = Y.values[index];
   tooltip.textContent = `${factor(a)} · ${two(xi)} + ${factor(b)} · ${two(yi)} + ${factor(c)} = ${two(a * xi + b * yi + c)}`;
