@@ -20,7 +20,7 @@ Each page is one Markdown file in the top folder, such as `central-limit-theorem
    ```
 
 2. Put the controls and plot containers in `_includes/applets/my-applet.html`.
-3. Put the code in `assets/js/applets/my-applet.js`. It can import `assets/js/plot.js` and `assets/js/distributions.js`.
+3. Put the code in `assets/js/applets/my-applet.js`. It can import the shared files in `assets/js/`.
 
 ## Preview locally
 

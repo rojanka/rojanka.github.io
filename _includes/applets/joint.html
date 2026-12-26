@@ -1,0 +1,29 @@
+<div class="applet" id="joint">
+<div class="controls">
+<label>Distribution
+<select data-el="dist"></select>
+</label>
+<label class="grow" data-el="rhoBox"><span><i>ρ</i> = <output data-el="rhoOut"></output></span>
+<input data-el="rho" type="range" min="-0.9" max="0.9" step="0.05" value="0.6" aria-label="ρ">
+</label>
+</div>
+<div class="controls">
+<fieldset class="group"><legend>Given</legend>
+<div class="buttons">
+<label><input type="radio" name="joint-given" value="0" checked><span><i>X</i> = <i>x</i></span></label>
+<label><input type="radio" name="joint-given" value="1"><span><i>Y</i> = <i>y</i></span></label>
+</div>
+</fieldset>
+<label class="grow"><span>Slice: <i data-el="sliceVar"></i> = <output data-el="sliceOut"></output></span>
+<input data-el="slice" type="range" aria-label="Slice">
+</label>
+<label class="grow"><span>Projection: <span data-el="projKey"></span></span>
+<input data-el="proj" type="range" min="0" max="1" step="0.01" value="0" aria-label="Projection">
+</label>
+</div>
+<div class="legend"><span><i class="box joint"></i><span data-el="jointKey"></span></span><span><i class="box"></i><span data-el="marginalsKey"></span></span><span><i class="box slice"></i><span data-el="sliceKey"></span></span></div>
+<div class="plot"><canvas data-el="scene" tabindex="0" role="img" aria-label="Joint distribution"></canvas></div>
+<div class="legend"><span><i class="box slice"></i><span data-el="sectionKey"></span></span><span><i class="line"></i><span data-el="conditionalKey"></span></span><span><i class="line marginal"></i><span data-el="marginalKey"></span></span></div>
+<div class="plot" data-el="section"></div>
+</div>
+<script type="module" src="{{ '/assets/js/applets/joint.js' | relative_url }}"></script>
