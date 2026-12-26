@@ -1,0 +1,33 @@
+<div class="applet" id="complement">
+<div class="controls">
+<fieldset class="group"><legend>Event <i>A</i></legend>
+<div class="buttons">
+<label><input type="radio" name="complement-event" value="top" checked><span><i>m</i> or more <b data-el="top"></b>s</span></label>
+<label><input type="radio" name="complement-event" value="equal"><span>Two or more equal</span></label>
+</div>
+</fieldset>
+<fieldset class="group"><legend>Outcomes</legend>
+<div class="buttons">
+<label><input type="radio" name="complement-layout" value="grid" checked><span>In a grid</span></label>
+<label><input type="radio" name="complement-layout" value="cases"><span>By case</span></label>
+</div>
+</fieldset>
+<label class="grow narrow"><span><i>n</i> = <output data-el="nOut"></output></span>
+<input data-el="n" type="range" min="2" max="6" value="6" aria-label="n">
+</label>
+<label class="grow narrow"><span><i>k</i> = <output data-el="kOut"></output></span>
+<input data-el="k" type="range" min="2" max="4" value="3" aria-label="k">
+</label>
+<label class="grow narrow" data-el="mLabel"><span><i>m</i> = <output data-el="mOut"></output></span>
+<input data-el="m" type="range" min="1" max="3" value="1" aria-label="m">
+</label>
+</div>
+<div class="legend"><span><i class="box event"></i><i>A</i></span><span><i class="box rest"></i><span><i>A</i><sup>c</sup></span></span></div>
+<div class="plot" data-el="plot"><canvas data-el="canvas" role="img"></canvas><div class="tooltip" data-el="tooltip" hidden></div></div>
+<div class="rules" aria-live="polite">
+<div data-el="direct"></div>
+<div data-el="complement"></div>
+<div data-el="probability"></div>
+</div>
+</div>
+<script type="module">import "{{ '/assets/js/applets/complement.js' | relative_url }}";</script>
