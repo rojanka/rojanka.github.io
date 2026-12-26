@@ -126,6 +126,32 @@ button:disabled { opacity: .45; cursor: default; }
 .rules > div { min-height: 1.6em; }
 .rules span { white-space: nowrap; }
 
+/* De Morgan's laws */
+.square { display: grid; grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr); align-items: center; font-variant-numeric: tabular-nums; }
+.square .caption { display: flex; flex-wrap: wrap; align-self: end; gap: 0 .35em; margin-bottom: .3rem; font-size: .9rem; line-height: 1.5; }
+.square .caption > span { white-space: nowrap; }
+.square .caption > span:has(.box) { display: inline-flex; align-items: center; gap: .4rem; margin-right: .75rem; }
+.square .step { color: var(--muted); font-size: 1.3rem; line-height: 1.1; text-align: center; }
+.square .step span { display: block; color: var(--text); }
+.square .step.down { margin: .6rem 0; font-size: .85rem; }
+.square sup, .buttons sup, .tooltip sup { line-height: 0; }
+.square .box { width: 14px; height: 14px; border: 1px solid; border-radius: 2px; }
+.square .box.a { color: var(--series-1); background: repeating-linear-gradient(-45deg, currentColor 0 1.5px, transparent 1.5px 4px); }
+.square .box.b { color: var(--series-2); background: repeating-linear-gradient(45deg, currentColor 0 1.5px, transparent 1.5px 4px); }
+.plot .tint { fill-opacity: .12; }
+.plot .tint.a { fill: var(--series-1); }
+.plot .tint.b { fill: var(--series-2); }
+.plot .hatch { stroke-width: 1.5; }
+.plot .hatch.a { stroke: var(--series-1); }
+.plot .hatch.b { stroke: var(--series-2); }
+.plot .set { fill: var(--neutral); fill-opacity: .6; }
+.plot .outline { fill: none; stroke: var(--text); }
+.plot .marked { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linejoin: round; }
+.plot .set-name { fill: var(--text); font-size: 14px; font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+/* Below the diagram, so that it hides no part of it. */
+.square .tooltip { top: calc(100% + 4px); z-index: 1; }
+#demorgan .buttons span { display: inline-block; line-height: 2.1rem; }
+
 /* Order and repetition */
 .outcomes { margin: .75rem 0 1.25rem; font-variant-numeric: tabular-nums; }
 .outcomes .tile {
@@ -164,29 +190,3 @@ button:disabled { opacity: .45; cursor: default; }
   .outcomes .tile { transition: none; }
   .outcomes .size { animation: none; }
 }
-
-/* De Morgan's laws */
-.square { display: grid; grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr); align-items: center; font-variant-numeric: tabular-nums; }
-.square .caption { display: flex; flex-wrap: wrap; align-self: end; gap: 0 .35em; margin-bottom: .3rem; font-size: .9rem; line-height: 1.5; }
-.square .caption > span { white-space: nowrap; }
-.square .caption > span:has(.box) { display: inline-flex; align-items: center; gap: .4rem; margin-right: .75rem; }
-.square .step { color: var(--muted); font-size: 1.3rem; line-height: 1.1; text-align: center; }
-.square .step span { display: block; color: var(--text); }
-.square .step.down { margin: .6rem 0; font-size: .85rem; }
-.square sup, .buttons sup, .tooltip sup { line-height: 0; }
-.square .box { width: 14px; height: 14px; border: 1px solid; border-radius: 2px; }
-.square .box.a { color: var(--series-1); background: repeating-linear-gradient(-45deg, currentColor 0 1.5px, transparent 1.5px 4px); }
-.square .box.b { color: var(--series-2); background: repeating-linear-gradient(45deg, currentColor 0 1.5px, transparent 1.5px 4px); }
-.plot .tint { fill-opacity: .12; }
-.plot .tint.a { fill: var(--series-1); }
-.plot .tint.b { fill: var(--series-2); }
-.plot .hatch { stroke-width: 1.5; }
-.plot .hatch.a { stroke: var(--series-1); }
-.plot .hatch.b { stroke: var(--series-2); }
-.plot .set { fill: var(--neutral); fill-opacity: .6; }
-.plot .outline { fill: none; stroke: var(--text); }
-.plot .marked { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linejoin: round; }
-.plot .set-name { fill: var(--text); font-size: 14px; font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
-/* Below the diagram, so that it hides no part of it. */
-.square .tooltip { top: calc(100% + 4px); z-index: 1; }
-#demorgan .buttons span { display: inline-block; line-height: 2.1rem; }
