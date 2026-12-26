@@ -52,6 +52,7 @@ let X, Y;
 let a, b, c;
 let view = null;   // geometry of the last drawing, for the pointer
 let picked = null; // index of the draw marked in every row
+let pinned = null; // index of a clicked draw, which stays marked
 
 function rows() {
   return [
@@ -74,6 +75,16 @@ function mathText(attrs, text) {
   for (const part of text.split(/([a-zXY]+)/))
     if (part) node.append(el("tspan", /^[a-zXY]/.test(part) ? { "font-style": "italic" } : {}, part));
   return node;
+}
+
+// A point of a cloud. One of the sum is split into the colours of X and Y.
+function dot(parent, kind, cx, cy) {
+  if (kind !== "sum") {
+    parent.append(el("circle", { r: 2.5, cx: cx.toFixed(1), cy: cy.toFixed(1) }));
+    return;
+  }
+  const half = (cls, sweep) => el("path", { class: cls, d: `M${cx.toFixed(1)},${(cy - 3.5).toFixed(1)}a3.5,3.5 0 0 ${sweep} 0,7z` });
+  parent.append(half("x", 0), half("y", 1));
 }
 
 function render() {
@@ -113,13 +124,15 @@ function render() {
     svg.append(el("text", { class: "name", x: right - 90, y: top + 18, "text-anchor": "end" }, `E = ${show(row.mean)}`));
     svg.append(el("text", { class: "name", x: right, y: top + 18, "text-anchor": "end" }, `V = ${show(row.variance)}`));
 
+    const group = el("g", { class: `row ${row.kind}` });
     const cloud = el("g", { class: `cloud ${row.kind}` });
-    heights.forEach((h, j) => cloud.append(el("circle", { r: 2.5, cx: x(row.at(j)).toFixed(1), cy: (top + h).toFixed(1) })));
-    marks.append(cloud);
-    marks.append(el("line", { class: "spread", x1: x(row.mean - sd), x2: x(row.mean + sd), y1: middle, y2: middle }));
+    heights.forEach((h, j) => dot(cloud, row.kind, x(row.at(j)), top + h));
+    group.append(cloud);
+    group.append(el("line", { class: "spread", x1: x(row.mean - sd), x2: x(row.mean + sd), y1: middle, y2: middle }));
     for (const end of [row.mean - sd, row.mean + sd])
-      marks.append(el("line", { class: "spread", x1: x(end), x2: x(end), y1: middle - 6, y2: middle + 6 }));
-    marks.append(el("circle", { class: "expectation", r: 6, cx: x(row.mean), cy: middle }));
+      group.append(el("line", { class: "spread", x1: x(end), x2: x(end), y1: middle - 6, y2: middle + 6 }));
+    group.append(el("circle", { class: "expectation", r: 6, cx: x(row.mean), cy: middle }));
+    marks.append(group);
   });
   svg.append(marks);
 
@@ -130,7 +143,7 @@ function render() {
   const sum = all[4];
   ui.eSum.textContent = `= ${factor(a)} · ${show(X.mean)} + ${factor(b)} · ${show(Y.mean)} + ${factor(c)} = ${show(sum.mean)}`;
   ui.vSum.textContent = `= ${factor(a)}² · ${show(X.variance)} + ${factor(b)}² · ${show(Y.variance)} = ${show(sum.variance)}`;
-  pick(null);
+  pick(pinned);
 }
 
 const tooltip = document.createElement("div");
@@ -138,13 +151,48 @@ tooltip.className = "tooltip";
 tooltip.hidden = true;
 ui.clouds.append(tooltip);
 
+// Horizontal arrow from value `from` to value `to` at height y.
+function arrow(parent, cls, from, to, y) {
+  const x1 = view.x(from), x2 = view.x(to);
+  const length = Math.abs(x2 - x1), sign = Math.sign(x2 - x1);
+  const head = Math.min(8, length);
+  const g = el("g", { class: `arrow ${cls}` });
+  g.append(el("line", { x1, x2: x2 - sign * head, y1: y, y2: y }));
+  g.append(el("path", { d: `M${x2},${y}l${-sign * head},-4.5v9z` }));
+  parent.append(g);
+}
+
+// The arrows ax, by and c, head to tail, that lead from 0 to a point of the sum.
+function drawParts(parent, ax, by, y) {
+  const top = 4 * ROW;
+  const stops = [0, ax, ax + by, ax + by + c];
+  const lanes = [CLOUD_TOP + 7, CLOUD_TOP + 23, CLOUD_TOP + 39].map(h => top + h);
+  const ends = [...lanes.slice(1), y]; // each arrow's head is joined to the next arrow or the point
+  const rightmost = view.x(Math.max(...stops)) + 12;
+  const flip = rightmost > view.right - 20; // no room for the labels on the right
+  const labelX = flip ? view.x(Math.min(...stops)) - 12 : rightmost;
+  ["x", "y", "shift"].forEach((cls, i) => {
+    const at = view.x(stops[i + 1]);
+    parent.append(el("line", { class: "joint", x1: at, x2: at, y1: lanes[i], y2: ends[i] }));
+    arrow(parent, cls, stops[i], stops[i + 1], lanes[i]);
+    parent.append(mathText({ class: "part", x: labelX, y: lanes[i] + 4, "text-anchor": flip ? "end" : "start" }, ["ax", "by", "c"][i]));
+  });
+}
+
 // Marks one draw in every row.
 function pick(index) {
   picked = index;
-  view.marks.querySelectorAll(".picked").forEach(node => node.remove());
+  view.marks.querySelector(".parts")?.remove();
+  view.marks.classList.toggle("picking", index !== null);
   tooltip.hidden = index === null;
   if (index === null) return;
-  view.all.forEach((row, i) => view.marks.append(
+  const parts = el("g", { class: "parts" });
+  const ax = a * X.values[index], by = b * Y.values[index];
+  arrow(parts, "x", 0, ax, 2 * ROW + heights[index]);
+  arrow(parts, "y", 0, by, 3 * ROW + heights[index]);
+  drawParts(parts, ax, by, 4 * ROW + heights[index]);
+  view.marks.append(parts);
+  view.all.forEach((row, i) => parts.append(
     el("circle", { class: "picked", r: 4.5, cx: view.x(row.at(index)), cy: i * ROW + heights[index] })));
   const two = v => v.toFixed(2).replace(/^-(0\.00)$/, "$1").replace("-", "−");
   const xi = X.values[index], yi = Y.values[index];
@@ -155,7 +203,7 @@ function pick(index) {
   tooltip.style.left = `${Math.min(view.right - w, Math.max(view.left, view.x(view.all[4].at(index)) - w / 2))}px`;
 }
 
-function pickNearest(e) {
+function nearestPoint(e) {
   const box = ui.clouds.getBoundingClientRect();
   const px = e.clientX - box.left, py = e.clientY - box.top;
   const i = Math.floor(py / ROW);
@@ -165,11 +213,16 @@ function pickNearest(e) {
     const d = (view.x(row.at(j)) - px) ** 2 + (i * ROW + h - py) ** 2;
     if (d < distance) [nearest, distance] = [j, d];
   });
-  if (nearest !== picked) pick(nearest);
+  return nearest;
 }
-ui.clouds.addEventListener("pointermove", pickNearest);
-ui.clouds.addEventListener("pointerdown", pickNearest);
-ui.clouds.addEventListener("pointerleave", () => pick(null));
+
+function hover(e) {
+  const index = nearestPoint(e) ?? pinned;
+  if (index !== picked) pick(index);
+}
+ui.clouds.addEventListener("pointermove", hover);
+ui.clouds.addEventListener("click", e => { pinned = nearestPoint(e); pick(pinned); });
+ui.clouds.addEventListener("pointerleave", () => pick(pinned));
 
 ui.distX.addEventListener("change", () => { X = drawCloud(distributions[ui.distX.value], Y); render(); });
 ui.distY.addEventListener("change", () => { Y = drawCloud(distributions[ui.distY.value], X); render(); });

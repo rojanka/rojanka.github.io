@@ -104,9 +104,16 @@ button:disabled { opacity: .45; cursor: default; }
 /* Linear combinations */
 .controls .narrow { flex-basis: 9rem; }
 .plot .cloud { fill-opacity: .4; }
-.plot .cloud.x { fill: var(--series-1); }
-.plot .cloud.y { fill: var(--series-2); }
-.plot .cloud.sum { fill: var(--neutral); }
+.plot .cloud.x, .plot .cloud .x { fill: var(--series-1); }
+.plot .cloud.y, .plot .cloud .y { fill: var(--series-2); }
+.plot .cloud.sum { fill-opacity: .6; }
+.plot .picking .row.sum { opacity: .25; }
+.plot .arrow { stroke: var(--text); fill: var(--text); stroke-width: 2.5; }
+.plot .arrow path { stroke: none; }
+.plot .arrow.x { stroke: var(--series-1); fill: var(--series-1); }
+.plot .arrow.y { stroke: var(--series-2); fill: var(--series-2); }
+.plot .joint { stroke: var(--text); stroke-dasharray: 2 2; }
+.plot .part { fill: var(--text); font-size: 13px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 .plot .spread { stroke: var(--text); stroke-width: 2; }
 .plot .expectation { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
 .plot .picked { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
