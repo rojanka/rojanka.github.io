@@ -186,7 +186,7 @@ button:disabled { opacity: .45; cursor: default; }
 .plot .set { fill: var(--neutral); fill-opacity: .6; }
 .plot .outline { fill: none; stroke: var(--text); }
 .plot .marked { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linejoin: round; }
-.plot .set-name { fill: var(--text); font-size: 14px; font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.plot .set-name { fill: var(--text); font-size: 14px; font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 /* Below the diagram, so that it hides no part of it. */
 .square .tooltip { top: calc(100% + 4px); z-index: 1; }
 #demorgan .buttons span { display: inline-block; line-height: 2.1rem; }
