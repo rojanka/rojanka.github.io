@@ -1,0 +1,31 @@
+<div class="applet" id="poisson">
+<div class="controls">
+<label class="grow narrow"><span><i>λ</i> = <output data-el="rateOut"></output> per hour</span>
+<input data-el="rate" type="range" min="6" max="48" step="6" value="30" aria-label="λ, per hour">
+</label>
+<label class="grow narrow"><span><i>t</i> = <output data-el="lengthOut"></output> min</span>
+<input data-el="length" type="range" min="1" max="15" value="5" aria-label="t, minutes">
+</label>
+<label class="grow narrow"><span><i>s</i> = <output data-el="startOut"></output> min</span>
+<input data-el="start" type="range" min="0" max="5" value="0" aria-label="s, minutes">
+</label>
+</div>
+<div class="controls">
+<div class="group" role="group" aria-label="Samples"><span>Samples: <output data-el="count"></output></span>
+<div class="buttons">
+<button type="button" data-add="1">+1</button>
+<button type="button" data-add="100">+100</button>
+<button type="button" data-add="1000">+1000</button>
+<button type="button" data-el="reset">Reset</button>
+</div>
+</div>
+</div>
+<div class="rules" data-el="rules"></div>
+<div class="legend"><span><i class="dot mean"></i><i>X</i></span><span><i class="line wait"></i><i>T</i></span></div>
+<div class="plot" data-el="rows"></div>
+<div class="legend" data-el="waitLegend"></div>
+<div class="plot" data-el="waits"></div>
+<div class="legend"><span><i class="box"></i>Samples</span><span><i class="dot mean"></i><span>Po(<i>λt</i>)</span></span></div>
+<div class="plot" data-el="counts"></div>
+</div>
+<script type="module">import "{{ '/assets/js/applets/poisson.js' | relative_url }}";</script>

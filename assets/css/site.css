@@ -126,6 +126,34 @@ button:disabled { opacity: .45; cursor: default; }
 .rules > div { min-height: 1.6em; }
 .rules span { white-space: nowrap; }
 
+/* Poisson and exponential distributions */
+#poisson .rules { margin: 0 0 .5rem; }
+#poisson .rules sup { line-height: 0; }
+#poisson .window { fill: var(--series-1); fill-opacity: .12; }
+#poisson .set-name { stroke-width: 9px; }
+/* In the legend row, so that it hides no part of the plot. */
+#poisson .tooltip { top: auto; bottom: 100%; z-index: 1; }
+#poisson .tooltip span + span { margin-left: 1em; }
+#poisson .extent-mark { fill: none; stroke: var(--axis); }
+#poisson .event-dot { fill: var(--neutral); fill-opacity: .6; }
+#poisson .event-dot.counted { fill: var(--series-1); fill-opacity: 1; }
+#poisson .wait { stroke: var(--series-2); stroke-width: 3; }
+#poisson .wait.past { stroke-opacity: .35; }
+#poisson .dropped { opacity: .3; }
+#poisson .faded { opacity: .15; }
+#poisson .waits { fill: var(--series-2); fill-opacity: .3; }
+#poisson .waits.beyond, #poisson .bars.none { fill: var(--series-2); fill-opacity: .75; }
+#poisson .bars { fill-opacity: .4; }
+#poisson .curve.original { stroke: var(--neutral); stroke-dasharray: 4 3; }
+#poisson .limit { stroke: var(--text); stroke-dasharray: 3 3; }
+#poisson .cursor { stroke: var(--muted); }
+#poisson .probability { fill: var(--series-1); stroke: var(--surface); stroke-width: 1.5; }
+#poisson .probability.none { fill: var(--series-2); }
+#poisson .legend .box { opacity: .4; }
+#poisson .legend .box.wait { background: var(--series-2); }
+#poisson .legend .line.wait { height: 3px; }
+#poisson .legend .line.original { background: repeating-linear-gradient(90deg, var(--neutral) 0 4px, transparent 4px 7px); }
+
 /* De Morgan's laws */
 .square { display: grid; grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr); align-items: center; font-variant-numeric: tabular-nums; }
 .square .caption { display: flex; flex-wrap: wrap; align-self: end; gap: 0 .35em; margin-bottom: .3rem; font-size: .9rem; line-height: 1.5; }
