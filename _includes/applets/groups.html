@@ -1,0 +1,25 @@
+<div class="applet" id="groups">
+<div class="controls">
+<label class="grow narrow"><span>Blue = <output data-el="blueOut"></output></span>
+<input data-el="blue" type="range" min="2" max="5" value="4" aria-label="Blue">
+</label>
+<label class="grow narrow"><span>Orange = <output data-el="orangeOut"></output></span>
+<input data-el="orange" type="range" min="2" max="4" value="3" aria-label="Orange">
+</label>
+<label class="grow narrow"><span>Grey = <output data-el="greyOut"></output></span>
+<input data-el="grey" type="range" min="0" max="2" value="2" aria-label="Grey">
+</label>
+<label class="grow narrow"><span>Drawn = <output data-el="drawnOut"></output></span>
+<input data-el="drawn" type="range" min="1" max="4" value="3" aria-label="Drawn">
+</label>
+</div>
+<div class="urn" data-el="urn"></div>
+<div class="buttons splits" data-el="splits" role="radiogroup" aria-label="Drawn of each colour"></div>
+<div class="rules" aria-live="polite">
+<div>All: <span data-el="all"></span></div>
+<div>Favourable: <span data-el="selected"></span></div>
+<div>Probability: <span data-el="probability"></span></div>
+</div>
+<div class="table" data-el="table"></div>
+</div>
+<script type="module">import "{{ '/assets/js/applets/groups.js' | relative_url }}";</script>
