@@ -4,7 +4,7 @@
 // Continuous ones have pdf(x). Discrete ones have pmf, a list of [value,
 // probability] whose values are consecutive integers.
 
-const normalDraw = () =>
+export const normalDraw = () =>
   Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
 
 export const normalPdf = (x, mean = 0, sd = 1) =>

@@ -1,0 +1,28 @@
+<div class="applet" id="linear">
+<div class="controls">
+<label><i>X</i>
+<select data-el="distX" aria-label="Distribution of X"></select>
+</label>
+<label><i>Y</i>
+<select data-el="distY" aria-label="Distribution of Y"></select>
+</label>
+</div>
+<div class="controls">
+<label class="grow narrow"><span><i>a</i> = <output data-el="aOut"></output></span>
+<input data-el="a" type="range" min="-2" max="2" step="0.1" value="2" aria-label="a">
+</label>
+<label class="grow narrow"><span><i>b</i> = <output data-el="bOut"></output></span>
+<input data-el="b" type="range" min="-2" max="2" step="0.1" value="-1" aria-label="b">
+</label>
+<label class="grow narrow"><span><i>c</i> = <output data-el="cOut"></output></span>
+<input data-el="c" type="range" min="-5" max="5" step="0.5" value="3" aria-label="c">
+</label>
+</div>
+<div class="legend"><span><span><i>X</i>, <i>Y</i> independent</span></span><span><i class="dot expectation"></i>E</span><span><i class="line spread"></i>E ± √V</span></div>
+<div class="plot" data-el="clouds"></div>
+<div class="rules">
+<div><span>E[<i>aX</i> + <i>bY</i> + <i>c</i>]</span> <span>= <i>a</i> E[<i>X</i>] + <i>b</i> E[<i>Y</i>] + <i>c</i></span> <span data-el="eSum"></span></div>
+<div><span>V[<i>aX</i> + <i>bY</i> + <i>c</i>]</span> <span>= <i>a</i>² V[<i>X</i>] + <i>b</i>² V[<i>Y</i>]</span> <span data-el="vSum"></span></div>
+</div>
+</div>
+<script type="module">import "{{ '/assets/js/applets/linear.js' | relative_url }}";</script>

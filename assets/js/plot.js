@@ -1,6 +1,6 @@
 // A small SVG plot with axes, shared by the applets.
 
-const el = (tag, attrs = {}, text) => {
+export const el = (tag, attrs = {}, text) => {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
   if (text !== undefined) node.textContent = text;
