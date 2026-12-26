@@ -125,3 +125,42 @@ button:disabled { opacity: .45; cursor: default; }
 .rules { margin-top: 1rem; font-variant-numeric: tabular-nums; }
 .rules > div { min-height: 1.6em; }
 .rules span { white-space: nowrap; }
+
+/* Order and repetition */
+.outcomes { margin: .75rem 0 1.25rem; font-variant-numeric: tabular-nums; }
+.outcomes .tile {
+  position: absolute; top: 0; left: 0; display: flex; align-items: center; justify-content: center;
+  border: 1px solid; border-radius: 5px; color: var(--text); font-size: 14px; line-height: 1; white-space: nowrap;
+  cursor: default; transition: transform .6s, width .6s, opacity .4s, background-color .4s, border-color .4s, color .4s;
+}
+.outcomes.compact .tile { font-size: 11px; }
+.outcomes .tile, .legend .box.distinct {
+  background: color-mix(in srgb, var(--series-1) 20%, var(--surface));
+  border-color: color-mix(in srgb, var(--series-1) 65%, var(--surface));
+}
+.outcomes .tile.repeated, .legend .box.repeated {
+  background: color-mix(in srgb, var(--neutral) 20%, var(--surface));
+  border-color: color-mix(in srgb, var(--neutral) 65%, var(--surface));
+}
+.legend .box.distinct, .legend .box.repeated { border: 1px solid; opacity: 1; }
+.legend .box.distinct { border-color: var(--series-1); }
+.legend .box.repeated { border-color: var(--neutral); }
+/* The sequences under a pile's top card must not show through when it fades. */
+.outcomes .tile.behind { color: transparent; }
+/* An excluded outcome leaves an empty frame, and a pile of them leaves one. */
+.outcomes .tile.excluded { background: transparent; border-color: var(--grid); color: transparent; }
+.outcomes .tile.excluded.behind { opacity: 0; }
+.outcomes .size {
+  position: absolute; top: 0; left: 0; color: var(--text); font-size: 13px; line-height: 16px; text-align: center;
+  pointer-events: none; animation: appear .3s .4s backwards;
+}
+@keyframes appear { from { opacity: 0; } }
+.outcomes.picking .tile:not(.picked, .excluded) { opacity: .3; }
+.outcomes .tile.picked { border-color: var(--text); }
+.outcomes .tooltip { z-index: 100; white-space: pre; }
+.rules math { font-size: 1.1em; }
+#order .rules > div:first-child { display: flex; align-items: center; gap: .3em; min-height: 3.2em; }
+@media (prefers-reduced-motion: reduce) {
+  .outcomes .tile { transition: none; }
+  .outcomes .size { animation: none; }
+}

@@ -1,0 +1,29 @@
+<div class="applet" id="order">
+<div class="controls">
+<fieldset class="group"><legend>Order</legend>
+<div class="buttons">
+<label><input type="radio" name="order-order" value="1" checked><span>Yes</span></label>
+<label><input type="radio" name="order-order" value="0"><span>No</span></label>
+</div>
+</fieldset>
+<fieldset class="group"><legend>Repetition</legend>
+<div class="buttons">
+<label><input type="radio" name="order-repetition" value="1" checked><span>Yes</span></label>
+<label><input type="radio" name="order-repetition" value="0"><span>No</span></label>
+</div>
+</fieldset>
+<label class="grow narrow"><span><i>n</i> = <output data-el="nOut"></output></span>
+<input data-el="n" type="range" min="2" max="5" value="4" aria-label="n">
+</label>
+<label class="grow narrow"><span><i>k</i> = <output data-el="kOut"></output></span>
+<input data-el="k" type="range" min="1" max="3" value="3" aria-label="k">
+</label>
+</div>
+<div class="legend"><span><i class="box distinct"></i>All different</span><span><i class="box repeated"></i>Repeated element</span></div>
+<div class="plot outcomes" data-el="outcomes"></div>
+<div class="rules" aria-live="polite">
+<div>Outcomes: <span data-el="count"></span></div>
+<div data-el="sizesRow">Ordered outcomes: <span data-el="sizes"></span></div>
+</div>
+</div>
+<script type="module">import "{{ '/assets/js/applets/order.js' | relative_url }}";</script>
