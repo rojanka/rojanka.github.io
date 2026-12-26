@@ -165,7 +165,7 @@ function setExample() {
   // Few fonts have a brace that stretches, so it is drawn.
   const brace = '<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M9 1C3 1 6 50 1 50C6 50 3 99 9 99"/></svg>';
   const rows = cases.map(row => `<mtr>${row.map(cell => `<mtd>${cell}</mtd>`).join("")}</mtr>`).join("");
-  ui.formula.innerHTML = math(v(example.given), group(t_), o("=")) + brace + math(`<mtable displaystyle="true">${rows}</mtable>`);
+  ui.formula.innerHTML = math(v(example.given), group(t_), o("=")) + `<span class="cases">${brace}${math(`<mtable displaystyle="true">${rows}</mtable>`)}</span>`;
   render();
 }
 
