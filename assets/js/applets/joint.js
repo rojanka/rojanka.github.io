@@ -80,7 +80,7 @@ function writeLabels() {
 }
 
 function render() {
-  if (!ui.scene.clientWidth) return; // no layout yet; the observer below renders later
+  if (!ui.section.clientWidth) return; // no layout yet; the observer below renders later
   given = Number(ui.slice.value);
   ui.sliceOut.textContent = number(given);
   const at = `<i>${dist.discrete ? "p" : "f"}</i>(${g === 0 ? number(given) : "<i>x</i>"}, ${g === 1 ? number(given) : "<i>y</i>"})`;
@@ -104,7 +104,9 @@ const css = (color, alpha = 1) => `rgba(${color.map(Math.round).join(",")},${alp
 
 function setView() {
   const canvas = ui.scene, ratio = devicePixelRatio || 1;
-  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const width = canvas.parentElement.clientWidth, height = Math.min(440, width);
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -338,8 +340,7 @@ function renderScene() {
   };
   colors.dark = mix(colors.joint, [0, 0, 0], 0.35);
   colors.light = mix(colors.joint, [255, 255, 255], 0.7);
-  setView();
-  ctx.clearRect(0, 0, ui.scene.clientWidth, ui.scene.clientHeight);
+  setView(); // also clears the canvas
   const t = Number(ui.proj.value);
   drawBox();
   drawMarginal(0);
@@ -428,9 +429,9 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderScen
 setDistribution();
 setGiven(true);
 
-let width = ui.scene.clientWidth;
+let width = ui.section.clientWidth;
 new ResizeObserver(() => {
-  if (ui.scene.clientWidth === width) return;
-  width = ui.scene.clientWidth;
+  if (ui.section.clientWidth === width) return;
+  width = ui.section.clientWidth;
   render();
-}).observe(ui.scene);
+}).observe(ui.section);

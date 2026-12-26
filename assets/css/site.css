@@ -93,7 +93,7 @@ button:disabled { opacity: .45; cursor: default; }
 .legend sub, .controls sub { line-height: 0; }
 
 /* Joint distributions */
-.plot canvas { display: block; width: 100%; aspect-ratio: 1; max-height: 440px; cursor: grab; touch-action: pan-y; }
+.plot canvas { display: block; cursor: grab; touch-action: pan-y; }
 .plot canvas:active { cursor: grabbing; }
 .plot .section { fill: var(--series-2); fill-opacity: .3; }
 .plot .marginal { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; }

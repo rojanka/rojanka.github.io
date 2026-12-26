@@ -5,7 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- comment -%}
+Browsers keep files for ten minutes. The version in each address changes with
+every build, so that a page never runs with an older stylesheet or script.
+{%- endcomment %}
+{%- assign version = site.time | date: "%s" %}
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ version }}">
+<script type="importmap">
+{"imports": {
+{%- assign scripts = site.static_files | where: "extname", ".js" -%}
+{%- assign separator = "" -%}
+{%- for file in scripts -%}
+{%- if file.path contains "/assets/js/" -%}
+{{ separator }}
+"{{ file.path | relative_url }}": "{{ file.path | relative_url }}?v={{ version }}"
+{%- assign separator = "," -%}
+{%- endif -%}
+{%- endfor %}
+}}
+</script>
 {%- if content contains '\(' or content contains '\[' %}
 <script defer src="{{ '/assets/vendor/mathjax/tex-svg.js' | relative_url }}"></script>
 {%- endif %}
