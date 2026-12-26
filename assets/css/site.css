@@ -101,6 +101,35 @@ button:disabled { opacity: .45; cursor: default; }
 .legend .box.slice { background: var(--series-2); opacity: .5; }
 .legend .line.marginal { background: var(--series-1); }
 
+/* Two independent discrete variables */
+#pair .buttons span, #pair .controls > label > select { line-height: 2.1rem; }
+#pair .buttons span { display: inline-block; }
+#pair .relation { font-weight: inherit; }
+#pair sup, #pair .legend sub, #pair .pmf sub { line-height: 0; }
+#pair .pmf { display: flex; gap: .5rem; font-variant-numeric: tabular-nums; }
+#pair .pmf > div { display: flex; flex-direction: column; gap: .3rem; }
+#pair .pmf span { height: 2.25rem; display: flex; align-items: center; }
+#pair .pmf input { width: 4.6rem; height: 2.25rem; padding: 0 .5rem; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; }
+#pair .pmf input:disabled { color: var(--muted); border-color: var(--grid); }
+#pair .legend .box.x { background: var(--series-1); opacity: .45; }
+#pair .legend .box.y { background: var(--series-2); opacity: .45; }
+#pair .legend .box.event { background: color-mix(in srgb, var(--neutral) 50%, var(--surface)); border: 2px solid var(--text); opacity: 1; }
+#pair svg text { font-variant-numeric: tabular-nums; pointer-events: none; }
+#pair svg .value, #pair svg .name { fill: var(--text); }
+#pair svg .name { font-style: italic; }
+#pair .chosen { fill: var(--neutral); fill-opacity: .5; }
+#pair .margin { fill-opacity: .22; }
+#pair .margin.x { fill: var(--series-1); }
+#pair .margin.y { fill: var(--series-2); }
+#pair .margin.lit { fill-opacity: .5; }
+#pair .cell { stroke: var(--axis); }
+#pair .boundary { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: square; }
+#pair .pointed { fill: var(--text); fill-opacity: .1; }
+#pair.marking svg { cursor: pointer; }
+#pair .tooltip { z-index: 1; padding: 0 .5rem; }
+#pair .rules > div { display: flex; flex-wrap: wrap; align-items: center; gap: .1em .35em; }
+#pair .rules > div:first-child { min-height: 3.4em; }
+
 /* Linear combinations */
 .controls .narrow { flex-basis: 9rem; }
 .plot .cloud { fill-opacity: .4; }

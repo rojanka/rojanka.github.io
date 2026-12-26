@@ -1,0 +1,66 @@
+<div class="applet" id="pair">
+{%- assign variables = "X,Y" | split: "," -%}
+{%- for v in variables %}
+<div class="controls" data-variable="{{ v }}">
+<label><i>{{ v }}</i>
+<select data-el="kind" autocomplete="off">
+<option value="bin">Bin(n, p)</option>
+<option value="hyp">Hyp(N, n, p)</option>
+<option value="po">Po(λ)</option>
+<option value="geo">Geo(p)</option>
+<option value="table">Table</option>
+</select>
+</label>
+<label class="grow narrow" data-el="NBox"><span><i>N</i> = <output data-el="NOut"></output></span>
+<input data-el="N" type="range" min="2" max="12" autocomplete="off" aria-label="N, {{ v }}">
+</label>
+<label class="grow narrow" data-el="nBox"><span><i>n</i> = <output data-el="nOut"></output></span>
+<input data-el="n" type="range" min="1" max="6" autocomplete="off" aria-label="n, {{ v }}">
+</label>
+<label class="grow narrow" data-el="pBox"><span><i>p</i> = <output data-el="pOut"></output></span>
+<input data-el="p" type="range" autocomplete="off" aria-label="p, {{ v }}">
+</label>
+<label class="grow narrow" data-el="lambdaBox"><span><i>λ</i> = <output data-el="lambdaOut"></output></span>
+<input data-el="lambda" type="range" min="0.5" max="5" step="0.5" autocomplete="off" aria-label="λ, {{ v }}">
+</label>
+<div class="pmf" data-el="tableBox"></div>
+</div>
+{%- endfor %}
+<div class="controls">
+<fieldset class="group"><legend>Event</legend>
+<div class="buttons">
+<label><input type="radio" name="pair-event" value="sum" autocomplete="off" checked><span><i>X</i> + <i>Y</i> <b class="relation"></b> <i>c</i></span></label>
+<label><input type="radio" name="pair-event" value="order" autocomplete="off"><span><i>X</i> <b class="relation"></b> <i>Y</i></span></label>
+<label><input type="radio" name="pair-event" value="square" autocomplete="off"><span><i>X</i><sup>2</sup> <b class="relation"></b> <i>Y</i></span></label>
+<label><input type="radio" name="pair-event" value="marked" autocomplete="off"><span>Mark cells</span></label>
+</div>
+</fieldset>
+<fieldset class="group" data-el="relationBox"><legend>Relation</legend>
+<div class="buttons">
+<label><input type="radio" name="pair-relation" value="&lt;" autocomplete="off"><span>&lt;</span></label>
+<label><input type="radio" name="pair-relation" value="≤" autocomplete="off"><span>≤</span></label>
+<label><input type="radio" name="pair-relation" value="=" autocomplete="off"><span>=</span></label>
+<label><input type="radio" name="pair-relation" value="≥" autocomplete="off"><span>≥</span></label>
+<label><input type="radio" name="pair-relation" value="&gt;" autocomplete="off" checked><span>&gt;</span></label>
+</div>
+</fieldset>
+<label class="grow narrow" data-el="cBox"><span><i>c</i> = <output data-el="cOut"></output></span>
+<input data-el="c" type="range" autocomplete="off" aria-label="c">
+</label>
+</div>
+<div class="controls">
+<fieldset class="group"><legend>Cells</legend>
+<div class="buttons">
+<label><input type="radio" name="pair-layout" value="area" autocomplete="off" checked><span>Area = probability</span></label>
+<label><input type="radio" name="pair-layout" value="table" autocomplete="off"><span>Equal size</span></label>
+</div>
+</fieldset>
+</div>
+<div class="legend"><span><i class="box x"></i><span><i>p<sub>X</sub></i>(<i>x</i>)</span></span><span><i class="box y"></i><span><i>p<sub>Y</sub></i>(<i>y</i>)</span></span><span><i class="box event"></i><span data-el="eventKey"></span></span></div>
+<div class="plot" data-el="plot"><div class="tooltip" data-el="tooltip" hidden></div></div>
+<div class="rules" aria-live="polite">
+<div data-el="sum"></div>
+<div data-el="terms"></div>
+</div>
+</div>
+<script type="module">import "{{ '/assets/js/applets/pair.js' | relative_url }}";</script>
