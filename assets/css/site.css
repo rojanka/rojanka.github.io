@@ -164,3 +164,30 @@ button:disabled { opacity: .45; cursor: default; }
   .outcomes .tile { transition: none; }
   .outcomes .size { animation: none; }
 }
+
+/* Arrangements */
+#arrangements .tile { align-items: stretch; padding: 0; overflow: hidden; font-size: 13px; background: var(--surface); border-color: var(--axis); }
+#arrangements .compact .tile { font-size: 10px; }
+#arrangements .tile i, #arrangements .tooltip i {
+  flex: 1 1 0; display: flex; align-items: center; justify-content: center; font-style: normal;
+  background: color-mix(in srgb, var(--neutral) 10%, var(--surface)); transition: background-color .4s;
+}
+#arrangements .outcomes .a { background: color-mix(in srgb, var(--series-1) 35%, var(--surface)); }
+#arrangements .outcomes .b { background: color-mix(in srgb, var(--series-2) 35%, var(--surface)); }
+#arrangements .outcomes sub { font-size: .65em; line-height: 1; align-self: center; transform: translateY(.45em); }
+#arrangements .plain .tile sub { display: none; }
+#arrangements .tile.excluded { border-color: var(--grid); }
+#arrangements .tile.excluded:not(.picked) i { background: transparent; }
+/* A pile keeps its excluded cards when its top card meets the condition. */
+#arrangements .ordered .tile.excluded.behind { opacity: 1; }
+/* Faded piles would show their lower cards through the top one. */
+#arrangements .picking.stacked .tile { opacity: 1; }
+#arrangements .picking.stacked:not(.ordered) .tile.excluded.behind { opacity: 0; }
+#arrangements .tile.picked { border-color: var(--text); }
+#arrangements .tile.picked:not(.behind) { color: var(--text); }
+#arrangements .tooltip { display: grid; gap: 4px 6px; padding: 6px; }
+#arrangements .tooltip div { display: flex; }
+#arrangements .tooltip i { flex: 0 0 17px; height: 20px; }
+#arrangements .tooltip .excluded { opacity: .4; }
+#arrangements .rules > div { display: flex; align-items: center; gap: .4em; min-height: 3em; }
+#arrangements .rules > div:first-child { min-height: 1.8em; }
