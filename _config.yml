@@ -1,0 +1,11 @@
+title: Sannstat applets
+url: https://rojanka.github.io
+markdown: kramdown
+theme: null # otherwise GitHub Pages adds the files of its default theme
+exclude: [README.md, Gemfile, Gemfile.lock]
+
+# Headings on the index page, in this order. A page joins one through `topic`.
+topics:
+  - Combinatorics
+  - Probability
+  - Statistics

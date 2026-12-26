@@ -1,0 +1,29 @@
+<div class="applet" id="clt">
+<div class="controls">
+<label>Distribution
+<select data-el="dist"></select>
+</label>
+<label class="grow"><span><i>n</i> = <output data-el="nOut"></output></span>
+<input data-el="n" type="range" min="1" max="100" value="1" aria-label="n">
+</label>
+<div class="group" role="group" aria-label="Samples"><span>Samples: <output data-el="count"></output></span>
+<div class="buttons">
+<button type="button" data-add="1">+1</button>
+<button type="button" data-add="100">+100</button>
+<button type="button" data-add="1000">+1000</button>
+<button type="button" data-el="reset">Reset</button>
+</div>
+</div>
+<fieldset class="group"><legend>Scale</legend>
+<div class="buttons">
+<label><input type="radio" name="clt-scale" value="raw" checked><span><i>x̄</i></span></label>
+<label><input type="radio" name="clt-scale" value="z"><span>(<i>x̄</i> − <i>μ</i>) / (<i>σ</i>/√<i>n</i>)</span></label>
+</div>
+</fieldset>
+</div>
+<div class="legend" data-el="popLegend"><span><i class="dot sample"></i><span><i>x</i><sub>1</sub>, …, <i>x<sub>n</sub></i></span></span><span><i class="dot mean"></i><i>x̄</i></span></div>
+<div class="plot" data-el="pop"></div>
+<div class="legend"><span><i class="box"></i><span data-el="barKey"></span></span><span><i class="line"></i><span data-el="curveKey"></span></span></div>
+<div class="plot" data-el="means"></div>
+</div>
+<script type="module" src="{{ '/assets/js/applets/clt.js' | relative_url }}"></script>

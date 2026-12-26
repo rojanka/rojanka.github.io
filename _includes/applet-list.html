@@ -1,0 +1,13 @@
+<div class="applet-list">
+{%- for topic in site.topics -%}
+{%- assign pages = site.pages | where: "topic", topic | sort: "title" -%}
+{%- if pages.size > 0 -%}
+<h2>{{ topic }}</h2>
+<ul>
+{%- for p in pages -%}
+<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
+{%- endfor -%}
+</div>
