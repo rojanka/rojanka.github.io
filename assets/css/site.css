@@ -171,6 +171,33 @@ button:disabled { opacity: .45; cursor: default; }
 .plot .extent.b { stroke: var(--series-2); }
 .plot .event { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linejoin: round; }
 
+/* Normal approximation of a sum */
+#approximation input[type=number] {
+  width: 5.5rem; height: 1.9rem; padding: 0 .4rem; border: 1px solid var(--axis); border-radius: 6px;
+  background: var(--surface); color: var(--text); font: inherit; font-variant-numeric: tabular-nums;
+}
+#approximation [data-el=summand] { margin-bottom: 1rem; }
+#approximation [data-el=sum] { cursor: ew-resize; touch-action: pan-y; user-select: none; }
+#approximation .zoom { margin-top: .75rem; }
+/* The subscripts of the axis titles reach below the plots. */
+#approximation .plot svg { overflow: visible; }
+#approximation .bars { fill-opacity: .55; }
+#approximation .bars.other { fill: var(--neutral); fill-opacity: .3; }
+#approximation .window { fill: var(--neutral); fill-opacity: .1; }
+#approximation .limit { stroke: var(--text); stroke-width: 2; }
+#approximation .legend .box { opacity: .55; }
+#approximation .legend .box.normal {
+  opacity: 1; border: 1px solid var(--series-2);
+  background: repeating-linear-gradient(-45deg, var(--series-2) 0 1.5px, transparent 1.5px 4px);
+}
+#approximation .rules > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: baseline; min-height: 3em; transition: opacity .2s; }
+#approximation .rules > div > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em; }
+#approximation .rules > .moments { display: flex; flex-wrap: wrap; gap: 0 2rem; min-height: 2em; }
+#approximation .rules > .inactive { opacity: .5; }
+@media (max-width: 500px) {
+  #approximation .rules > div { grid-template-columns: minmax(0, 1fr); margin-bottom: .5rem; }
+}
+
 /* Bayes' theorem */
 #bayes .buttons span { display: inline-block; line-height: 2.1rem; }
 #bayes sub, #bayes sup { line-height: 0; }
