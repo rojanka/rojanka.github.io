@@ -1,0 +1,29 @@
+<div class="applet" id="demorgan">
+<div class="controls">
+<fieldset class="group"><legend>Law</legend>
+<div class="buttons">
+<label><input type="radio" name="demorgan-law" value="union" checked><span>(<i>A</i> ∪ <i>B</i>)<sup>c</sup> = <i>A</i><sup>c</sup> ∩ <i>B</i><sup>c</sup></span></label>
+<label><input type="radio" name="demorgan-law" value="intersection"><span>(<i>A</i> ∩ <i>B</i>)<sup>c</sup> = <i>A</i><sup>c</sup> ∪ <i>B</i><sup>c</sup></span></label>
+</div>
+</fieldset>
+</div>
+<div class="controls">
+<label class="grow narrow"><span><i>P</i>(<i>A</i>) = <output data-el="aOut"></output></span>
+<input data-el="a" type="range" min="5" max="35" value="30" aria-label="P(A), percent">
+</label>
+<label class="grow narrow"><span><i>P</i>(<i>B</i>) = <output data-el="bOut"></output></span>
+<input data-el="b" type="range" min="5" max="35" value="25" aria-label="P(B), percent">
+</label>
+<label class="grow narrow"><span><i>P</i>(<i>A</i> ∩ <i>B</i>) = <output data-el="bothOut"></output></span>
+<input data-el="both" type="range" min="0" max="25" value="10" aria-label="P(A ∩ B), percent">
+</label>
+</div>
+<div class="square" data-el="square">
+<div class="caption" data-el="setsCaption"></div><div></div><div class="caption" data-el="joinedCaption"></div>
+<div class="plot" data-el="sets"></div><div class="step"><span data-el="join"></span>→</div><div class="plot" data-el="joined"></div>
+<div class="step down">↓ Complement</div><div></div><div class="step down">↓ Complement</div>
+<div class="caption" data-el="complementsCaption"></div><div></div><div class="caption" data-el="resultCaption"></div>
+<div class="plot" data-el="complements"></div><div class="step"><span data-el="joinComplements"></span>→</div><div class="plot" data-el="result"></div>
+</div>
+</div>
+<script type="module">import "{{ '/assets/js/applets/demorgan.js' | relative_url }}";</script>
