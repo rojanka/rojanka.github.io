@@ -236,3 +236,44 @@ button:disabled { opacity: .45; cursor: default; }
 #arrangements .tooltip .excluded { opacity: .4; }
 #arrangements .rules > div { display: flex; align-items: center; gap: .4em; min-height: 3em; }
 #arrangements .rules > div:first-child { min-height: 1.8em; }
+
+/* Selections from groups */
+#groups { --ball: 18px; --cell: 5px; }
+#groups.compact { --ball: 14px; --cell: 4px; }
+#groups .ball {
+  flex: none; display: flex; align-items: center; justify-content: center; width: var(--ball); height: var(--ball);
+  border: 1px solid; border-radius: 50%; color: var(--text); font-size: 11px; line-height: 1;
+}
+#groups.compact .ball { font-size: 9px; }
+#groups .blue { --colour: var(--series-1); }
+#groups .orange { --colour: var(--series-2); }
+#groups .grey { --colour: var(--neutral); }
+#groups .ball, #groups mrow[class] { background: color-mix(in srgb, var(--colour) 35%, var(--surface)); }
+#groups .ball { border-color: var(--colour); }
+#groups mrow[class] { border-radius: 5px; padding: 3px 1px; }
+#groups .urn { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1.25rem; }
+#groups .urn .ball { width: 26px; height: 26px; font-size: 13px; }
+#groups.compact .urn { gap: 4px; }
+#groups.compact .urn .ball { width: 24px; height: 24px; }
+#groups .splits label { display: flex; }
+#groups .splits span {
+  height: auto; min-width: 3.6rem; padding: .5rem; flex-direction: column; justify-content: space-between; gap: .4rem;
+  font-size: .85rem; line-height: 1; font-variant-numeric: tabular-nums;
+}
+#groups .dots { display: flex; gap: 2px; }
+#groups .dots .ball { width: 10px; height: 10px; }
+#groups .map { display: flex; gap: 4px; }
+#groups .cells {
+  width: calc(var(--columns) * var(--cell)); height: calc(var(--rows) * var(--cell)); color: var(--neutral);
+  background: conic-gradient(from 90deg at 1px 1px, currentColor 90deg, transparent 0) 0 0 / var(--cell) var(--cell);
+}
+#groups input:checked + span .cells { color: var(--text); }
+#groups .rules > div { display: flex; align-items: center; gap: .4em; min-height: 3em; }
+#groups .table { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 1.25rem 1.75rem; margin-top: 1rem; }
+#groups .selections { display: grid; grid-template-columns: repeat(calc(var(--columns) + 1), auto); gap: 4px; cursor: default; }
+#groups .head, #groups .card { display: flex; align-items: center; justify-content: center; padding: 3px; border: 1px solid transparent; border-radius: 5px; }
+#groups .head { gap: 1px; }
+#groups .head.row { justify-content: flex-end; }
+#groups .card { display: grid; grid-template-columns: repeat(var(--per-line), var(--ball)); gap: 1px; border-color: var(--axis); }
+#groups.picking .card:not(.picked), #groups.picking .head:not(.picked), #groups.picking .urn .ball:not(.picked) { opacity: .3; }
+#groups .card.picked, #groups .head.picked { border-color: var(--text); }
