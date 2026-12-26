@@ -22,15 +22,16 @@ export function ticks(lo, hi, count) {
 // Clears the container and draws axes. Returns the scales x and y, the pixel
 // bounds, and add(), which draws a mark clipped to the horizontal plot range.
 // `strip` reserves space, in pixels, between the baseline and the tick labels.
-export function plot(container, { xRange, yMax, xTitle, yTitle, height = 240, strip = 0 }) {
+// The vertical axis starts at 0 unless `yMin` is given.
+export function plot(container, { xRange, yMin = 0, yMax, xTitle, yTitle, height = 240, strip = 0 }) {
   const width = container.clientWidth;
   const left = 56, right = width - 12, top = 10, bottom = height - 44 - strip;
   const x = v => left + ((v - xRange[0]) / (xRange[1] - xRange[0])) * (right - left);
-  const y = v => bottom - (v / yMax) * (bottom - top);
+  const y = v => bottom - ((v - yMin) / (yMax - yMin)) * (bottom - top);
 
   const svg = el("svg", { viewBox: `0 0 ${width} ${height}`, height, role: "img", "aria-label": `${yTitle}, ${xTitle}` });
-  for (const [v, label] of ticks(0, yMax, 4)) {
-    if (v > 0) svg.append(el("line", { class: "grid", x1: left, x2: right, y1: y(v), y2: y(v) }));
+  for (const [v, label] of ticks(yMin, yMax, 4)) {
+    if (v > yMin) svg.append(el("line", { class: v === 0 ? "axis" : "grid", x1: left, x2: right, y1: y(v), y2: y(v) }));
     svg.append(el("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, label));
   }
   for (const [v, label] of ticks(...xRange, width < 500 ? 6 : 10)) {

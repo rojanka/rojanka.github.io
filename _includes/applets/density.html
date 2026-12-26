@@ -1,0 +1,36 @@
+<div class="applet" id="density">
+<div class="controls">
+<label>Function
+<select data-el="example"></select>
+</label>
+<label class="grow"><span><i>c</i> = <output data-el="cOut"></output></span>
+<input data-el="c" type="range" aria-label="c">
+</label>
+</div>
+<div class="given"><span data-el="formula"></span><span data-el="check"></span></div>
+<div class="controls">
+<fieldset class="group"><legend>Probability</legend>
+<div class="buttons">
+<label><input type="radio" name="density-event" value="t" checked><span><i>P</i>(<i>X</i> ≤ <i>t</i>)</span></label>
+<label><input type="radio" name="density-event" value="ab"><span><i>P</i>(<i>a</i> &lt; <i>X</i> ≤ <i>b</i>)</span></label>
+</div>
+</fieldset>
+<label class="grow narrow" data-el="tBox"><span><i>t</i> = <output data-el="tOut"></output></span>
+<input data-el="t" type="range" step="0.01" aria-label="t">
+</label>
+<label class="grow narrow" data-el="pBox"><span><i>F</i>(<i>t</i>)<output data-el="pOut"></output></span>
+<input data-el="p" type="range" min="0" max="1" step="0.01" aria-label="F(t)">
+</label>
+<label class="grow narrow" data-el="aBox"><span><i>a</i> = <output data-el="aOut"></output></span>
+<input data-el="a" type="range" step="0.01" aria-label="a">
+</label>
+<label class="grow narrow" data-el="bBox"><span><i>b</i> = <output data-el="bOut"></output></span>
+<input data-el="b" type="range" step="0.01" aria-label="b">
+</label>
+</div>
+<div class="legend"><span><i class="box"></i><span data-el="areaKey"></span></span><span data-el="heightBox"><i class="line"></i><span data-el="heightKey"></span></span></div>
+<div class="plot" data-el="density"></div>
+<div class="legend"><span><i class="line rise"></i><span data-el="riseKey"></span></span><span data-el="slopeBox"><i class="line"></i><span data-el="slopeKey"></span></span></div>
+<div class="plot" data-el="distribution"></div>
+</div>
+<script type="module">import "{{ '/assets/js/applets/density.js' | relative_url }}";</script>
