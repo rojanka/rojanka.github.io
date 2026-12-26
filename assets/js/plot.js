@@ -7,7 +7,8 @@ const el = (tag, attrs = {}, text) => {
   return node;
 };
 
-function ticks(lo, hi, count) {
+// Round values in [lo, hi], about `count` of them, each with its label.
+export function ticks(lo, hi, count) {
   const raw = (hi - lo) / count;
   const power = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 5, 10].map(m => m * power).find(s => s >= raw * 0.999);
