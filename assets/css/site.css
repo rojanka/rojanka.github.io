@@ -217,3 +217,11 @@ button:disabled { opacity: .45; cursor: default; }
 #arrangements .tooltip .excluded { opacity: .4; }
 #arrangements .rules > div { display: flex; align-items: center; gap: .4em; min-height: 3em; }
 #arrangements .rules > div:first-child { min-height: 1.8em; }
+
+/* Complement */
+#complement canvas { cursor: default; }
+#complement .buttons b { font-weight: inherit; }
+#complement .legend sup { line-height: 0; }
+#complement .legend .box { opacity: .7; }
+#complement .legend .box.rest { background: var(--neutral); }
+#complement .rules > div { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .25em; min-height: 3em; }
